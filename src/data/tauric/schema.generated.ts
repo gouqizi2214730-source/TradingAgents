@@ -1680,6 +1680,12 @@ export interface components {
          */
         BreakevenMaturity: string;
         /**
+         * @description A TIPS breakeven's maturity. For a value not listed: show the value as it is, and do not combine, compare or convert the item as if it were on a period or basis you know.
+         * @example 5Y
+         * @example 10Y
+         */
+        BreakevenMaturity: string;
+        /**
          * @description Which instruments a list includes.
          * @enum {string}
          */
@@ -3378,6 +3384,23 @@ export interface components {
          */
         InstrumentType: string;
         /**
+         * @description The instrument's wrapper. For a value not listed: show the value as it is, or as "other", and keep the item. Do not drop it or treat it as an error.
+         * @example stock
+         * @example etf
+         * @example fund
+         * @example bond
+         * @example spot
+         * @example future
+         * @example option
+         * @example perpetual
+         * @example index
+         * @example rate
+         * @example economic
+         * @example physical
+         * @example unknown
+         */
+        InstrumentType: string;
+        /**
          * @description The instrument's wrapper.
          * @enum {string}
          */
@@ -4924,17 +4947,6 @@ export interface components {
             /** @description what to watch next, as the articles state it */
             watch_items: string[];
         };
-        /** @description A security digest's content. */
-        SecurityDigestContent: {
-            /** @description the digest's headline */
-            headline: string;
-            /** @description the day's claims about the security; empty when no story is about it */
-            bullets: components["schemas"]["DigestClaim"][];
-            /** @description what to watch next, as the articles state it */
-            watch_items: string[];
-            /** @description every instrument key the digest references */
-            instruments: string[];
-        };
         /**
          * @description Equity reference information. Use `/quote` for price and volume data, `/technicals` for moving averages,
          *     `/analyst` for consensus and estimates, `/corporate-actions` for splits, and `instrument` for the name.
@@ -5789,6 +5801,21 @@ export interface components {
          */
         Timeliness: "E" | "L";
         /** @description A Treasury yield's maturity. For a value not listed: show the value as it is, and do not combine, compare or convert the item as if it were on a period or basis you know. */
+        TreasuryMaturity: string;
+        /**
+         * @description A Treasury yield's maturity. For a value not listed: show the value as it is, and do not combine, compare or convert the item as if it were on a period or basis you know.
+         * @example 1M
+         * @example 3M
+         * @example 6M
+         * @example 1Y
+         * @example 2Y
+         * @example 3Y
+         * @example 5Y
+         * @example 7Y
+         * @example 10Y
+         * @example 20Y
+         * @example 30Y
+         */
         TreasuryMaturity: string;
         /**
          * @description A Treasury yield's maturity. For a value not listed: show the value as it is, and do not combine, compare or convert the item as if it were on a period or basis you know.

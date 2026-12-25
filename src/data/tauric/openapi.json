@@ -655,25 +655,6 @@
                   "type": "string"
                 }
               }
-            },
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds to wait before retrying. Sent only when a later retry can succeed.",
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                }
-              },
-              "x-should-retry": {
-                "description": "`true` when the request can be retried as it is (after `Retry-After`), `false` otherwise.",
-                "schema": {
-                  "type": "string",
-                  "enum": [
-                    "true",
-                    "false"
-                  ]
-                }
-              }
             }
           },
           "404": {
@@ -10790,21 +10771,6 @@
             "name": "cursor",
             "required": false,
             "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "description": "Bars per page, the newest first across pages and oldest first within one (default 100, up to 1000). A page holds at most `limit` rows and may hold fewer; follow `next_cursor`.",
-              "x-page": {
-                "default": 100,
-                "max": 1000
-              }
-            },
-            "description": "Bars per page, the newest first across pages and oldest first within one (default 100, up to 1000). A page holds at most `limit` rows and may hold fewer; follow `next_cursor`."
-          },
-          {
-            "name": "after",
-            "in": "query",
-            "required": false,
-            "schema": {
               "anyOf": [
                 {
                   "type": "string"
@@ -15054,62 +15020,6 @@
         ],
         "type": "string"
       },
-      "AmbiguousInstrumentError": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ErrorBase"
-          }
-        ],
-        "required": [
-          "code",
-          "candidates"
-        ],
-        "properties": {
-          "code": {
-            "type": "string",
-            "const": "ambiguous_instrument",
-            "description": "a spelling names more than one instrument; the message names them, and for a crypto asset `candidates` lists each one's `id`, `symbol`, and `name`"
-          },
-          "candidates": {
-            "type": [
-              "array",
-              "null"
-            ],
-            "items": {
-              "type": "object",
-              "required": [
-                "id",
-                "symbol",
-                "name"
-              ],
-              "properties": {
-                "id": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "symbol": {
-                  "type": "string"
-                },
-                "name": {
-                  "type": "string"
-                }
-              }
-            },
-            "description": "an ambiguous crypto asset's candidates, each with its `id`, `symbol`, and `name`; send one's `id`"
-          }
-        }
-      },
-      "AmendmentType": {
-        "type": "string",
-        "enum": [
-          "RESTATEMENT",
-          "NEW HOLDINGS"
-        ],
-        "description": "`RESTATEMENT` (replaces the report) or `NEW HOLDINGS` (adds lines), as filed."
-      },
       "AnalystConsensus": {
         "description": "Analyst recommendations and price targets. Price targets state no adjustment basis, so they match neither\nbasis of `/history`.",
         "properties": {
@@ -15720,8 +15630,7 @@
           "date_stated": {
             "anyOf": [
               {
-                "type": "string",
-                "format": "date-time"
+                "type": "string"
               },
               {
                 "type": "null"
@@ -16671,18 +16580,6 @@
           "10Y"
         ],
         "type": "string",
-        "x-extensible-enum": [
-          "5Y",
-          "10Y"
-        ]
-      },
-      "BreakevenMaturity": {
-        "type": "string",
-        "enum": [
-          "5Y",
-          "10Y"
-        ],
-        "description": "A TIPS breakeven's maturity. For a value not listed: show the value as it is, and do not combine, compare or convert the item as if it were on a period or basis you know.",
         "x-extensible-enum": [
           "5Y",
           "10Y"
@@ -18000,24 +17897,6 @@
           "code"
         ],
         "type": "object"
-      },
-      "DelistedError": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ErrorBase"
-          }
-        ],
-        "required": [
-          "code"
-        ],
-        "properties": {
-          "code": {
-            "type": "string",
-            "const": "delisted",
-            "description": "a current read (quote, batch quote, technicals, analyst consensus, earnings calendar, research) of a delisted listing; the message names the last day listed and where its history is. Also returned for a symbol another listing holds"
-          }
-        }
       },
       "DelistingReason": {
         "description": "Why a listing left its exchange. For a value not listed: keep the item and show the value as it is.",
@@ -20059,24 +19938,6 @@
         ],
         "type": "object"
       },
-      "GoneError": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ErrorBase"
-          }
-        ],
-        "required": [
-          "code"
-        ],
-        "properties": {
-          "code": {
-            "type": "string",
-            "const": "gone",
-            "description": "the resource existed and is no longer available"
-          }
-        }
-      },
       "HistoricalVintages": {
         "description": "Published vintage coverage before each period's recorded history begins. A period's boundary may be later\nthan `recorded_since`; each observation's `evidence` identifies whether its value comes from published\nvintages",
         "properties": {
@@ -20134,42 +19995,6 @@
           "horizon"
         ],
         "type": "object"
-      },
-      "HistoryStop": {
-        "properties": {
-          "ciks": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "description": "the registrants' SEC Central Index Keys"
-          },
-          "reason": {
-            "$ref": "#/components/schemas/HistoryStopReason"
-          },
-          "evidence": {
-            "items": {
-              "$ref": "#/components/schemas/StopEvidence"
-            },
-            "type": "array",
-            "description": "the filings that stop the history; empty for `no_succession_evidence`"
-          }
-        },
-        "type": "object",
-        "required": [
-          "ciks",
-          "reason",
-          "evidence"
-        ]
-      },
-      "HistoryStopReason": {
-        "type": "string",
-        "enum": [
-          "no_succession_evidence",
-          "not_applicable",
-          "unconfirmed"
-        ],
-        "description": "Why the history stops."
       },
       "Ichimoku": {
         "properties": {
@@ -21382,76 +21207,6 @@
           "field_states"
         ],
         "type": "object"
-      },
-      "InstantFreshness": {
-        "properties": {
-          "through": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "the newest instant the data covers (UTC)"
-          },
-          "field_states": {
-            "additionalProperties": {
-              "$ref": "#/components/schemas/FieldStateModel"
-            },
-            "type": "object",
-            "description": "why a member of this block is null"
-          },
-          "stale": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "true when an update is overdue, false when it is current; null when it is not judged"
-          }
-        },
-        "type": "object",
-        "required": [
-          "through",
-          "field_states",
-          "stale"
-        ],
-        "description": "How current a stream of instants is (crypto markets, news)."
-      },
-      "InstantFreshnessBase": {
-        "properties": {
-          "through": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "the newest instant the data covers (UTC)"
-          },
-          "field_states": {
-            "additionalProperties": {
-              "$ref": "#/components/schemas/FieldStateModel"
-            },
-            "type": "object",
-            "description": "why a member of this block is null"
-          }
-        },
-        "type": "object",
-        "required": [
-          "through",
-          "field_states"
-        ],
-        "description": "How current a stream of instants is (crypto markets, news)."
       },
       "InstitutionalAmendment": {
         "properties": {
@@ -23104,24 +22859,6 @@
         ],
         "type": "object"
       },
-      "MethodNotAllowedError": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ErrorBase"
-          }
-        ],
-        "required": [
-          "code"
-        ],
-        "properties": {
-          "code": {
-            "type": "string",
-            "const": "method_not_allowed",
-            "description": "the path exists, but not with this method"
-          }
-        }
-      },
       "Missing": {
         "description": "A member the view does not serve, and why.",
         "properties": {
@@ -23176,24 +22913,6 @@
           "code"
         ],
         "type": "object"
-      },
-      "MissingApiKeyError": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ErrorBase"
-          }
-        ],
-        "required": [
-          "code"
-        ],
-        "properties": {
-          "code": {
-            "type": "string",
-            "const": "missing_api_key",
-            "description": "no API key was sent"
-          }
-        }
       },
       "MissingPeriod": {
         "description": "A stretch of time the answer does not serve, and why.",
@@ -23275,24 +22994,6 @@
           "code"
         ],
         "type": "object"
-      },
-      "ModelNotFoundError": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ErrorBase"
-          }
-        ],
-        "required": [
-          "code"
-        ],
-        "properties": {
-          "code": {
-            "type": "string",
-            "const": "model_not_found",
-            "description": "a `model` other than the served one; the message names the served id"
-          }
-        }
       },
       "Mover": {
         "properties": {
@@ -24698,18 +24399,6 @@
           "temporarily_unavailable"
         ]
       },
-      "PopulationReason": {
-        "type": "string",
-        "enum": [
-          "not_available_yet",
-          "temporarily_unavailable"
-        ],
-        "description": "For a value not listed: keep the item and show the value as it is.",
-        "x-extensible-enum": [
-          "not_available_yet",
-          "temporarily_unavailable"
-        ]
-      },
       "PriceBasis": {
         "description": "Whether prices are adjusted for splits and dividends. For a value not listed: show the value as it is, and do not combine, compare or convert the item as if it were on a period or basis you know.",
         "examples": [
@@ -24747,24 +24436,6 @@
           "code"
         ],
         "type": "object"
-      },
-      "PrincipalNotPermittedError": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ErrorBase"
-          }
-        ],
-        "required": [
-          "code"
-        ],
-        "properties": {
-          "code": {
-            "type": "string",
-            "const": "principal_not_permitted",
-            "description": "this credential cannot call this operation; use your own key"
-          }
-        }
       },
       "ProfileMarketCapBasis": {
         "description": "What a profile's market capitalization is based on. For a value not listed: show the value as it is, or as \"other\", and keep the item. Do not drop it or treat it as an error.",
@@ -24819,40 +24490,6 @@
           "resets_at"
         ],
         "type": "object"
-      },
-      "QuotaExhaustedError": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ErrorBase"
-          }
-        ],
-        "required": [
-          "code",
-          "pool",
-          "remaining",
-          "resets_at"
-        ],
-        "properties": {
-          "code": {
-            "type": "string",
-            "const": "quota_exhausted",
-            "description": "a daily credit pool and your credit balance are spent: `pool` names it (`data` or `ai`), with `remaining` credits and `resets_at`, the next midnight UTC; the other pool may still have credits"
-          },
-          "pool": {
-            "$ref": "#/components/schemas/Pool",
-            "description": "the credit pool that ran out"
-          },
-          "remaining": {
-            "type": "number",
-            "description": "the credits left in the spent pool"
-          },
-          "resets_at": {
-            "type": "string",
-            "format": "date-time",
-            "description": "when the pool resets, the next midnight UTC"
-          }
-        }
       },
       "Quote": {
         "description": "A quote and the time of its price. For `snapshot`, `price_time` is the trade time; for\n`last_close`, `session_date` identifies the completed session and `price_time` is null.",
@@ -29011,76 +28648,6 @@
         ],
         "type": "object"
       },
-      "SessionCalendarId": {
-        "type": "string",
-        "enum": [
-          "cme.equity_index",
-          "cme.interest_rate",
-          "cme.fx",
-          "cme.crypto",
-          "cme.energy",
-          "cme.metals",
-          "cme.grains",
-          "cme.livestock",
-          "cme.dairy",
-          "xnys",
-          "fx.london_weekday",
-          "weekday_grid.us",
-          "xasx",
-          "xbom",
-          "xetr",
-          "xhkg",
-          "xkrx",
-          "xlon",
-          "xpar",
-          "xshg",
-          "xtks",
-          "xtse"
-        ],
-        "description": "The calendar that defines a series' expected sessions. For a value not listed: show the value as it is, or as \"other\", and keep the item. Do not drop it or treat it as an error.",
-        "x-extensible-enum": [
-          "cme.equity_index",
-          "cme.interest_rate",
-          "cme.fx",
-          "cme.crypto",
-          "cme.energy",
-          "cme.metals",
-          "cme.grains",
-          "cme.livestock",
-          "cme.dairy",
-          "xnys",
-          "fx.london_weekday",
-          "weekday_grid.us",
-          "xasx",
-          "xbom",
-          "xetr",
-          "xhkg",
-          "xkrx",
-          "xlon",
-          "xpar",
-          "xshg",
-          "xtks",
-          "xtse"
-        ]
-      },
-      "SessionDeletedError": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ErrorBase"
-          }
-        ],
-        "required": [
-          "code"
-        ],
-        "properties": {
-          "code": {
-            "type": "string",
-            "const": "session_deleted",
-            "description": "the session was deleted; its id stays reserved"
-          }
-        }
-      },
       "SettlementStatus": {
         "description": "Whether a bar can still change. For a value not listed: show the value as it is and treat it as not final: an unrecognized settlement state is not settled. A resource with such a status has not ended unless it says so (a `completed_at`, or a final stream event): keep reading it as for any unfinished one.",
         "examples": [
@@ -30912,36 +30479,6 @@
           "30Y"
         ]
       },
-      "TreasuryMaturity": {
-        "type": "string",
-        "enum": [
-          "1M",
-          "3M",
-          "6M",
-          "1Y",
-          "2Y",
-          "3Y",
-          "5Y",
-          "7Y",
-          "10Y",
-          "20Y",
-          "30Y"
-        ],
-        "description": "A Treasury yield's maturity. For a value not listed: show the value as it is, and do not combine, compare or convert the item as if it were on a period or basis you know.",
-        "x-extensible-enum": [
-          "1M",
-          "3M",
-          "6M",
-          "1Y",
-          "2Y",
-          "3Y",
-          "5Y",
-          "7Y",
-          "10Y",
-          "20Y",
-          "30Y"
-        ]
-      },
       "UncertainAcceptance": {
         "description": "A filing that may or may not be known at `known_at`, because its acceptance time is uncertain. Selection uses\nthe returned acceptance time.",
         "properties": {
@@ -31287,8 +30824,8 @@
           "contract": {
             "anyOf": [
               {
-                "type": "string",
-                "format": "date"
+                "format": "date",
+                "type": "string"
               },
               {
                 "type": "null"

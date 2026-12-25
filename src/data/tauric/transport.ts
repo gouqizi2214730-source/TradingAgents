@@ -412,17 +412,6 @@ async function snapshot(response: Response): Promise<{ ok: boolean; body: ArrayB
   };
 }
 
-/** An answer read whole, to be given again as a new Response to each request that shares it. */
-async function snapshot(response: Response): Promise<{ ok: boolean; body: ArrayBuffer } & ResponseInit> {
-  return {
-    ok: response.ok,
-    body: await response.arrayBuffer(),
-    status: response.status,
-    statusText: response.statusText,
-    headers: response.headers,
-  };
-}
-
 /** The listings an ambiguous symbol could mean, as the API names them (at most ten). */
 function candidatesOf(list: unknown[]): { symbol: string; name: string }[] {
   return list
