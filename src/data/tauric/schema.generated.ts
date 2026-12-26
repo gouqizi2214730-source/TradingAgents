@@ -1686,6 +1686,12 @@ export interface components {
          */
         BreakevenMaturity: string;
         /**
+         * @description A TIPS breakeven's maturity. For a value not listed: show the value as it is, and do not combine, compare or convert the item as if it were on a period or basis you know.
+         * @example 5Y
+         * @example 10Y
+         */
+        BreakevenMaturity: string;
+        /**
          * @description Which instruments a list includes.
          * @enum {string}
          */
@@ -3366,6 +3372,23 @@ export interface components {
             /** @description the request is invalid: a bad value, an unknown or repeated query parameter, an unknown body field; `param` names it */
             code: string;
         } & WithRequired<components["schemas"]["ErrorBase"], "code">;
+        /**
+         * @description The instrument's wrapper. For a value not listed: show the value as it is, or as "other", and keep the item. Do not drop it or treat it as an error.
+         * @example stock
+         * @example etf
+         * @example fund
+         * @example bond
+         * @example spot
+         * @example future
+         * @example option
+         * @example perpetual
+         * @example index
+         * @example rate
+         * @example economic
+         * @example physical
+         * @example unknown
+         */
+        InstrumentType: string;
         /**
          * @description The instrument's wrapper. For a value not listed: show the value as it is, or as "other", and keep the item. Do not drop it or treat it as an error.
          * @example stock
@@ -5801,6 +5824,21 @@ export interface components {
          */
         Timeliness: "E" | "L";
         /** @description A Treasury yield's maturity. For a value not listed: show the value as it is, and do not combine, compare or convert the item as if it were on a period or basis you know. */
+        TreasuryMaturity: string;
+        /**
+         * @description A Treasury yield's maturity. For a value not listed: show the value as it is, and do not combine, compare or convert the item as if it were on a period or basis you know.
+         * @example 1M
+         * @example 3M
+         * @example 6M
+         * @example 1Y
+         * @example 2Y
+         * @example 3Y
+         * @example 5Y
+         * @example 7Y
+         * @example 10Y
+         * @example 20Y
+         * @example 30Y
+         */
         TreasuryMaturity: string;
         /**
          * @description A Treasury yield's maturity. For a value not listed: show the value as it is, and do not combine, compare or convert the item as if it were on a period or basis you know.
